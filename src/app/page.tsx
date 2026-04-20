@@ -157,37 +157,43 @@ export default async function HomePage() {
                 ))}
               </div>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              {featured.map((accommodation, index) => (
+            <div className="grid gap-5 xl:grid-cols-3">
+              {featured.map((accommodation) => (
                 <article
                   key={accommodation.id}
-                  className={`overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_18px_40px_rgba(15,23,42,0.08)] ${index === 0 ? "md:col-span-2" : ""}`}
+                  className="flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_18px_40px_rgba(15,23,42,0.08)]"
                 >
-                  <div className="relative h-64">
+                  <div className="relative h-64 shrink-0">
                     <Image
                       src={accommodation.images[0]?.url ?? "/branding/las-canas-inn-logo.png"}
                       alt={accommodation.images[0]?.alt ?? accommodation.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 1279px) 100vw, 33vw"
                       className="object-cover"
                     />
                   </div>
-                  <div className="space-y-3 p-5">
-                    <div className="flex items-center gap-2">
-                      {accommodation.isFeatured ? <Badge>Destacada</Badge> : null}
-                      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue">
+                  <div className="flex flex-1 flex-col space-y-3 p-5">
+                    <div className="flex min-h-10 flex-wrap items-center gap-2">
+                      {accommodation.isFeatured ? <Badge>Destacada</Badge> : <Badge>Disponible</Badge>}
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">
                         {formatCurrency(accommodation.pricePerNight)} / noche
                       </span>
                     </div>
-                    <h3 className="font-display text-3xl text-foreground">
+                    <h3 className="min-h-[96px] font-display text-3xl leading-[1.02] text-foreground">
                       {accommodation.name}
                     </h3>
-                    <p className="text-sm leading-7 text-muted">
+                    <p className="min-h-[112px] text-sm leading-7 text-muted">
                       {accommodation.shortDescription}
                     </p>
-                    <Button href={`/alojamiento/${accommodation.slug}`} variant="secondary">
+                    <div className="mt-auto pt-2">
+                      <Button
+                        href={`/alojamiento/${accommodation.slug}`}
+                        variant="secondary"
+                        className="w-full"
+                      >
                       Ver alojamiento
-                    </Button>
+                      </Button>
+                    </div>
                   </div>
                 </article>
               ))}
